@@ -1,0 +1,21 @@
+{% extends "sistema/base.html" %}
+
+{% block content %}
+<h1>Listado de visitas del dia</h1>
+<ul>
+  {% for visita in visitas %}
+    <li>
+      <strong>{{ visita.nombre }}</strong> - RUT: {{ visita.rut }} <br>
+      Motivo: {{ visita.descripcion }} <br>
+      Ingreso: {{ visita.hora_ingreso|date:"H:i" }}
+      {% if visita.hora_salida %}
+        - Salida: {{ visita.hora_salida|date:"H:i" }}
+      {% else %}
+        <span style="color:rgb(255, 0, 98);"> (Todavia dentro de la empresa)</span>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No hay visitas registradas hoy</li>
+  {% endfor %}
+</ul>
+{% endblock %}
